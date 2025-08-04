@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de Pagamento</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7e9, #c0eecf);
+            padding: 20px;
+        }
+        .container {
+            max-width: 420px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        p {
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-size: 14px;
+            color: #444;
+            margin-top: 10px;
+            display: block;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        .alerta {
+            color: red;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #256526;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>💳 Pagamento</h1>
+        <p>Preencha os dados para confirmar seu pagamento.</p>
+
+        <form id="paymentForm">
+            <label>Produto:</label>
+            <input type="text" id="produto" placeholder="Ex: Ebook Bolos no Pote" required>
+
+            <label>Nome:</label>
+            <input type="text" id="nome" placeholder="Seu nome completo" required>
+
+            <label>Telefone:</label>
+            <input type="tel" id="telefone" placeholder="Ex: 84xxxxxxx" required>
+            
+            <label>Método de pagamento:</label>
+            <select id="metodo" required>
+                <option value="">Selecione</option>
+                <option value="M-Pesa">M-Pesa</option>
+                <option value="e-Mola">e-Mola</option>
+            </select>
+
+            <label>Valor (MZN):</label>
+            <input type="number" id="valor" placeholder="Ex: 500" required>
+
+            <label>Código da transação:</label>
+            <div class="alerta">⚠️ Antes do código, coloque: <strong>PP</strong></div>
+            <input type="text" id="codigo" placeholder="Ex: PP250803.2142.K73031" required>
+
+            <label>Data do pagamento:</label>
+            <input type="date" id="data" required>
+
+            <label>Hora do pagamento:</label>
+            <input type="time" id="hora" required>
+
+            <button type="submit">📲 Enviar Confirmação</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("paymentForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            
+            let numero = "258870419940"; // Seu número no formato internacional
+
+            let produto = document.getElementById("produto").value;
+            let nome = document.getElementById("nome").value;
+            let telefone = document.getElementById("telefone").value;
+            let metodo = document.getElementById("metodo").value;
+            let valor = document.getElementById("valor").value;
+            let codigo = document.getElementById("codigo").value;
+            let data = document.getElementById("data").value;
+            let hora = document.getElementById("hora").value;
+
+            let mensagem = `Confirmação de Pagamento:%0A%0A`
+                         + `Produto: ${produto}%0A`
+                         + `Nome: ${nome}%0A`
+                         + `Telefone: ${telefone}%0A`
+                         + `Método: ${metodo}%0A`
+                         + `Valor: ${valor} MZN%0A`
+                         + `Código: ${codigo}%0A`
+                         + `Data: ${data}%0AHora: ${hora}`;
+
+            window.open(`https://wa.me/${numero}?text=${mensagem}`, "_blank");
+        });
+    </script>
+
+</body>
+</html>
